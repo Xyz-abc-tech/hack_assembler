@@ -1,9 +1,9 @@
 import re
 from code import Code
 class Parser():
-    A = 0
-    C = 1
-    L = 2
+    A_INSTRUCTION = 0
+    C_INSTRUCTION = 1
+    L_INSTRUCTION = 2
 
     #Comment and whitespace expression
     RE_TOREMOVE = r'(//.*|\s)'
@@ -12,13 +12,13 @@ class Parser():
     RE_A_INSTRUCTION = re.compile(r'^@(\d*|' + RE_SYMBOL + ')$')
     #C_instruction expression
     R_DEST = r'(?:(A|D|M|MD|AD|AM|ADM)=)?'
-    R_COMP = r'(0|1|-1|D|A|!D|!A|-D|-A|D+1|A+1|D-1|A-1|D+A|D-A|A-D|D&A|D\|A|M|!M|-M|M+1|M-1|D+M|D-M|M-D|D&M|D\|M)'
+    R_COMP = r'(0|1|-1|D|A|!D|!A|-D|-A|D\+1|A\+1|D\-1|A\-1|D\+A|D\-A|A\-D|D&A|D\|A|M|!M|-M|M\+1|M\-1|D\+M|D\-M|M\-D|D&M|D\|M)'
     R_JUMP = r'(?:;(JGT|JEQ|JGE|JLT|JNE|JLE|JMP))?'
     RE_C_INSTRUCTION = re.compile(r'^' + R_DEST + R_COMP + R_JUMP + r'$')
     #L_instruction expression
     RE_L_INSTRUCTION = re.compile(r'^\(' + RE_SYMBOL + r'\)$')
 
-    def __innit__(self):
+    def __init__(self):
         self.code = Code()
 
     def format_line(self, line):
@@ -45,7 +45,8 @@ class Parser():
         jump = self._get_jump(instruction)
         return self.code.c_instruction(dest, comp, jump)
     def _get_dest(self, instruction):
-        return re.search(self.RE_DEST, instruction[0][:-1]).group(1) or ''
+        match = re.search(self.R_DEST, instruction)
+        return match.group(1) if match and match.group(1) else ''
     def _get_comp(self, instruction):
         return instruction.split('=')[-1].split(';')[0]
     def _get_jump(self, instruction):

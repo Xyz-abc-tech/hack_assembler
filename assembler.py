@@ -12,7 +12,7 @@ def main():
     assembler.assemble(input_file)  
     
 class HackAssembler:
-    def __innit__(self):
+    def __init__(self):
         self.variable_address = 16
         self.symbol_table = SymbolTable()
         self.parser = Parser()
@@ -39,7 +39,7 @@ class HackAssembler:
             formatted_line = self.parser.format_line(line)
             if formatted_line :
                 instruction_type = self.parser.instruction_type(formatted_line)
-                if instruction_type == self.parser.L_INSTRUCTION:
+                if instruction_type == self.parser.RE_L_INSTRUCTION:
                     self.symbol_table.set_address(formatted_line[1:-1], rom_address)
                 else:
                     cleaned_file.append(formatted_line)

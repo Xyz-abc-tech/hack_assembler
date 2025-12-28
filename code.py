@@ -8,14 +8,19 @@ class Code:
                     'M-D': '1000111', 'D&M': '1000000', 'D|M': '1010101'}
     jump_codes = ['', 'JGT', 'JEQ', 'JGE', 'JLT', 'JNE', 'JLE', 'JMP']
 
-    def to_binary(num):
+    def to_binary(self, num):
         return bin(int(num))[2:]
 
     def a_instruction(self,address):
         return '0' + self.to_binary(address).zfill(15)
 
     def c_instruction(self, dest, comp, jump):
-        dest_code = str(self.binary(self.dest_codes.index(dest)).zfill(3))
+        if dest not in self.dest_codes:
+            raise ValueError(f"Invalid dest: '{dest}'. Must be one of {self.dest_codes}")
+        if jump not in self.jump_codes:
+            raise ValueError(f"Invalid jump: '{jump}'. Must be one of {self.jump_codes}")
+        
+        dest_code = bin(self.dest_codes.index(dest))[2:].zfill(3)
         comp_code = self.comp_codes[comp]
-        jump_code = str(self.binary(self.jump_codes.index(jump)).zfill(3))
+        jump_code = bin(self.jump_codes.index(jump))[2:].zfill(3)
         return '111' + comp_code + dest_code + jump_code
